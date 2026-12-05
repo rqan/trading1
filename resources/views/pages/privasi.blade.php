@@ -1,4 +1,4 @@
-<x-layouts.static title="Kebijakan Privasi – DCastTrade" description="Informasi tentang bagaimana DCastTrade mengumpulkan, menggunakan, dan melindungi data pribadi Anda.">
+<x-layouts.static title="Kebijakan Privasi – Ruang64" description="Informasi tentang bagaimana Ruang64 mengumpulkan, menggunakan, dan melindungi data pribadi Anda.">
 
     <article class="prose prose-slate max-w-none">
 

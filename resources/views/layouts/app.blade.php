@@ -8,25 +8,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 
     {{-- Title dinamis: Livewire #[Title] → $title slot → fallback --}}
-    <title>{{ isset($title) ? $title . ' – DCastTrade' : 'DCastTrade – Platform Diecast Indonesia' }}</title>
+    <title>{{ isset($title) ? $title . ' – Ruang64' : 'Ruang64 – Platform Diecast Indonesia' }}</title>
 
     {{-- Meta Description dinamis --}}
-    <meta name="description" content="{{ $description ?? 'Temukan, tawarkan, dan tukar koleksi diecast & Hot Wheels dengan aman bersama komunitas DCastTrade.' }}">
+    <meta name="description" content="{{ $description ?? 'Temukan, tawarkan, dan tukar koleksi diecast & Hot Wheels dengan aman bersama komunitas Ruang64.' }}">
 
     {{-- Canonical URL --}}
     <link rel="canonical" href="{{ url()->current() }}">
 
     {{-- Open Graph (Facebook, WhatsApp, Telegram preview) --}}
     <meta property="og:type"        content="website">
-    <meta property="og:site_name"   content="DCastTrade">
-    <meta property="og:title"       content="{{ isset($title) ? $title . ' – DCastTrade' : 'DCastTrade – Platform Diecast Indonesia' }}">
+    <meta property="og:site_name"   content="Ruang64">
+    <meta property="og:title"       content="{{ isset($title) ? $title . ' – Ruang64' : 'Ruang64 – Platform Diecast Indonesia' }}">
     <meta property="og:description" content="{{ $description ?? 'Temukan, tawarkan, dan tukar koleksi diecast & Hot Wheels dengan aman.' }}">
     <meta property="og:url"         content="{{ url()->current() }}">
     <meta property="og:image"       content="{{ $ogImage ?? asset('og-default.png') }}">
 
     {{-- Twitter / X Card --}}
     <meta name="twitter:card"        content="summary">
-    <meta name="twitter:title"       content="{{ isset($title) ? $title . ' – DCastTrade' : 'DCastTrade' }}">
+    <meta name="twitter:title"       content="{{ isset($title) ? $title . ' – Ruang64' : 'Ruang64' }}">
     <meta name="twitter:description" content="{{ $description ?? 'Platform barter diecast / Hot Wheels terpercaya.' }}">
 
     {{-- Preconnect ke origin --}}
@@ -34,6 +34,9 @@
 
     {{-- PWA / Mobile --}}
     <meta name="theme-color" content="#ea580c">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
     {{-- SYSTEM FONTS ONLY: Zero network request, CLS 0 --}}
     <style>
@@ -61,7 +64,7 @@
           "@@type": "WebSite",
           "@@id": "{{ url('/') }}#website",
           "url": "{{ url('/') }}",
-          "name": "DCastTrade",
+          "name": "Ruang64",
           "description": "Platform komunitas dan pertukaran diecast / Hot Wheels terpercaya di Indonesia.",
           "publisher": {
             "@@id": "{{ url('/') }}#organization"
@@ -70,7 +73,7 @@
         {
           "@@type": "Organization",
           "@@id": "{{ url('/') }}#organization",
-          "name": "DCastTrade",
+          "name": "Ruang64",
           "url": "{{ url('/') }}",
           "logo": "{{ asset('logo.png') }}"
         }
@@ -95,11 +98,8 @@
         <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
             {{-- Logo --}}
             <a href="/" class="font-bold text-lg text-orange-600 tracking-tight flex items-center gap-2 min-h-[44px] shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 8v4l3 3"></path>
-                </svg>
-                DCastTrade
+                <img src="{{ asset('images/logo-icon.png') }}" alt="Ruang64" class="h-8 w-8 rounded-lg object-cover">
+                Ruang64
             </a>
 
             {{-- Nav Links (desktop) --}}
@@ -242,8 +242,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
                 <div>
                     <div class="flex items-center gap-2 font-bold text-orange-600 text-lg mb-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
-                        DCastTrade
+                        <img src="{{ asset('images/logo-icon.png') }}" alt="Ruang64" class="h-6 w-6 rounded-md object-cover">
+                        Ruang64
                     </div>
                     <p class="text-sm text-slate-500 leading-relaxed">Platform komunitas dan pertukaran diecast / Hot Wheels terpercaya.</p>
                 </div>
@@ -261,7 +261,7 @@
                 <div>
                     <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Info</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="{{ route('tentang') }}" class="text-slate-600 hover:text-orange-600">Tentang DCastTrade</a></li>
+                        <li><a href="{{ route('tentang') }}" class="text-slate-600 hover:text-orange-600">Tentang Ruang64</a></li>
                         <li><a href="{{ route('aturan') }}" class="text-slate-600 hover:text-orange-600">Aturan Komunitas</a></li>
                         <li><a href="{{ route('privasi') }}" class="text-slate-600 hover:text-orange-600">Kebijakan Privasi</a></li>
                         <li><a href="mailto:support@dcasttrade.com" class="text-slate-600 hover:text-orange-600">Hubungi Kami</a></li>
@@ -269,7 +269,7 @@
                 </div>
             </div>
             <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-                <span>&copy; {{ date('Y') }} DCastTrade. Jangan pernah follow IG @regandewad.</span>
+                <span>&copy; {{ date('Y') }} Ruang64. Jangan pernah follow IG @regandewad.</span>
                 <div class="flex gap-3">
                     <a href="{{ route('aturan') }}" class="hover:text-orange-600">Aturan</a>
                     <a href="{{ route('privasi') }}" class="hover:text-orange-600">Privasi</a>

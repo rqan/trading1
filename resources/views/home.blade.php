@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="title">Listing Diecast - DCastTrade</x-slot>
+    <x-slot name="title">Listing Diecast - Ruang64</x-slot>
 
     <div class="space-y-6">
         <header class="flex justify-between items-end">

@@ -7,16 +7,19 @@
     <!-- SEO: Google Search Console Verification -->
     <meta name="google-site-verification" content="YOUR_GOOGLE_SITE_VERIFICATION_CODE" />
 
-    <title>{{ $title ?? 'DCastTrade' }}</title>
+    <title>{{ $title ?? 'Ruang64' }}</title>
     <meta name="description" content="{{ $description ?? 'Platform pertukaran diecast / Hot Wheels terpercaya.' }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type"        content="website">
-    <meta property="og:site_name"   content="DCastTrade">
-    <meta property="og:title"       content="{{ $title ?? 'DCastTrade' }}">
+    <meta property="og:site_name"   content="Ruang64">
+    <meta property="og:title"       content="{{ $title ?? 'Ruang64' }}">
     <meta property="og:description" content="{{ $description ?? 'Platform pertukaran diecast / Hot Wheels terpercaya.' }}">
     <meta property="og:url"         content="{{ url()->current() }}">
     <meta name="twitter:card"       content="summary">
     <meta name="theme-color"        content="#ea580c">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <style>
         body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     </style>
@@ -31,7 +34,7 @@
           "@type": "WebSite",
           "@id": "{{ url('/') }}#website",
           "url": "{{ url('/') }}",
-          "name": "DCastTrade",
+          "name": "Ruang64",
           "description": "Platform komunitas dan pertukaran diecast / Hot Wheels terpercaya di Indonesia.",
           "publisher": {
             "@id": "{{ url('/') }}#organization"
@@ -40,7 +43,7 @@
         {
           "@type": "Organization",
           "@id": "{{ url('/') }}#organization",
-          "name": "DCastTrade",
+          "name": "Ruang64",
           "url": "{{ url('/') }}",
           "logo": "{{ asset('logo.png') }}"
         }
@@ -54,11 +57,8 @@
     <nav class="bg-white border-b border-slate-200">
         <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
             <a href="{{ route('dashboard') }}" class="font-bold text-lg text-orange-600 tracking-tight flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 8v4l3 3"></path>
-                </svg>
-                DCastTrade
+                <img src="{{ asset('images/logo-icon.png') }}" alt="Ruang64" class="h-8 w-8 rounded-lg object-cover">
+                Ruang64
             </a>
             <a href="{{ route('dashboard') }}" class="text-sm text-slate-500 hover:text-orange-600">← Kembali ke App</a>
         </div>
@@ -70,7 +70,7 @@
 
     <footer class="border-t border-slate-200 mt-16 py-8">
         <div class="max-w-4xl mx-auto px-4 flex flex-wrap justify-between items-center gap-4 text-sm text-slate-400">
-            <span>© {{ date('Y') }} DCastTrade</span>
+            <span>© {{ date('Y') }} Ruang64</span>
             <div class="flex gap-4">
                 <a href="{{ route('aturan') }}" class="hover:text-orange-600">Aturan</a>
                 <a href="{{ route('privasi') }}" class="hover:text-orange-600">Privasi</a>

@@ -1,16 +1,11 @@
-<x-layouts.static title="Tentang DCastTrade" description="DCastTrade adalah platform komunitas dan pertukaran diecast / Hot Wheels terpercaya di Indonesia.">
+<x-layouts.static title="Tentang Ruang64" description="Ruang64 adalah platform komunitas dan pertukaran diecast / Hot Wheels terpercaya di Indonesia.">
 
     <article class="max-w-none">
 
         {{-- Hero --}}
         <div class="text-center mb-12">
-            <div class="inline-flex items-center justify-center h-20 w-20 rounded-2xl bg-orange-100 mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-orange-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 8v4l3 3"></path>
-                </svg>
-            </div>
-            <h1 class="text-4xl font-bold text-slate-900 mb-3">DCastTrade</h1>
+            <img src="{{ asset('logo.png') }}" alt="Ruang64" class="h-24 w-24 rounded-2xl object-cover shadow-md mx-auto mb-4">
+            <h1 class="text-4xl font-bold text-slate-900 mb-3">Ruang64</h1>
             <p class="text-xl text-slate-500 max-w-lg mx-auto">
                 Platform komunitas dan pertukaran <em>diecast</em> yang dibangun oleh kolektor, untuk kolektor.
             </p>
@@ -20,13 +15,13 @@
         <div class="bg-white rounded-xl border border-slate-200 p-8 mb-6">
             <h2 class="text-xl font-bold text-slate-800 mb-4">🎯 Misi Kami</h2>
             <p class="text-slate-600 leading-relaxed">
-                DCastTrade hadir untuk memecahkan masalah klasik kolektor diecast: menemukan lawan trade yang tepat
+                Ruang64 hadir untuk memecahkan masalah klasik kolektor diecast: menemukan lawan trade yang tepat
                 dan melakukan pertukaran secara aman. Kami percaya bahwa hobi barter diecast seharusnya menyenangkan,
                 transparan, dan bebas dari rasa khawatir ditipu.
             </p>
             <p class="text-slate-600 leading-relaxed mt-3">
                 Dengan sistem <strong>Trust Score</strong>, <strong>WFLF Calculator</strong> (fairness indicator),
-                dan trade room real-time, setiap transaksi di DCastTrade bisa dilacak, diverifikasi, dan dilindungi.
+                dan trade room real-time, setiap transaksi di Ruang64 bisa dilacak, diverifikasi, dan dilindungi.
             </p>
         </div>
 

@@ -1,5 +1,5 @@
 {{-- ===================================================
-     Values List — Daftar Nilai Casting DCastTrade
+     Values List — Daftar Nilai Casting Ruang64
      =================================================== --}}
 
 <div class="py-8">
@@ -144,7 +144,7 @@
 
         {{-- Info disclaimer --}}
         <p class="text-xs text-slate-400 text-center pb-4">
-            💡 Nilai ini adalah <strong>harga referensi komunitas</strong> berdasarkan supply & demand aktual di DCastTrade.
+            💡 Nilai ini adalah <strong>harga referensi komunitas</strong> berdasarkan supply & demand aktual di Ruang64.
             Bukan harga resmi. Diperbarui otomatis setiap jam.
         </p>
 

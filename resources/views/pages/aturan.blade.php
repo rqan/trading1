@@ -1,4 +1,4 @@
-<x-layouts.static title="Aturan Komunitas – DCastTrade" description="Baca aturan dan panduan penggunaan platform perdagangan diecast DCastTrade.">
+<x-layouts.static title="Aturan Komunitas – Ruang64" description="Baca aturan dan panduan penggunaan platform perdagangan diecast Ruang64.">
 
     <article class="prose prose-slate max-w-none">
 
@@ -7,7 +7,7 @@
 
         <div class="bg-orange-50 border border-orange-200 rounded-xl px-6 py-4 mb-8">
             <p class="text-orange-800 font-medium">
-                DCastTrade adalah platform kepercayaan. Setiap pelanggaran akan menurunkan Trust Score dan dapat berakibat penangguhan akun.
+                Ruang64 adalah platform kepercayaan. Setiap pelanggaran akan menurunkan Trust Score dan dapat berakibat penangguhan akun.
             </p>
         </div>
 
@@ -75,7 +75,7 @@
         </section>
 
         <p class="mt-8 text-sm text-slate-500">
-            Dengan menggunakan DCastTrade, kamu menyetujui aturan di atas.
+            Dengan menggunakan Ruang64, kamu menyetujui aturan di atas.
             Lihat juga <a href="{{ route('privasi') }}" class="text-orange-600 hover:underline">Kebijakan Privasi</a> kami.
         </p>
 
