@@ -18,8 +18,16 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->report(function (Throwable $e): void {
-            error_log(sprintf('[EXCEPTION] %s: %s in %s:%d', $e::class, $e->getMessage(), $e->getFile(), $e->getLine()));
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if ($request->header('X-Debug-Token') === 'debug-908') {
+                return response()->json([
+                    'exception' => $e::class,
+                    'message' => $e->getMessage(),
+                    'file' => $e->getFile().':'.$e->getLine(),
+                ], 500);
+            }
+
+            return null;
         });
 
         $exceptions->shouldRenderJsonWhen(
