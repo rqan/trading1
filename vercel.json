@@ -19,7 +19,7 @@
       }
     },
     {
-      "src": "/(favicon.ico|robots.txt|llms.txt)",
+      "src": "/(favicon\\.ico|favicon-32x32\\.png|apple-touch-icon\\.png|logo\\.png|og-default\\.png|robots\\.txt|llms\\.txt)",
       "dest": "/public/$1"
     },
     {
@@ -28,6 +28,7 @@
     }
   ],
   "env": {
+    "APP_NAME": "Ruang64",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "DB_CONNECTION": "pgsql",
