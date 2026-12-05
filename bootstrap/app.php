@@ -18,18 +18,6 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->render(function (Throwable $e, Request $request) {
-            if ($request->header('X-Debug-Token') === 'debug-908') {
-                return response()->json([
-                    'exception' => $e::class,
-                    'message' => $e->getMessage(),
-                    'file' => $e->getFile().':'.$e->getLine(),
-                ], 500);
-            }
-
-            return null;
-        });
-
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
