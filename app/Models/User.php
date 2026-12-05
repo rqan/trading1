@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Filament\Models\Contracts\FilamentUser;
-use Filament\Panel;
 
-#[Fillable(['name', 'email', 'password', 'is_admin', 'trust_score', 'is_banned', 'platform_role'])]
+#[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
@@ -54,8 +54,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function joinedClubs()
     {
         return $this->belongsToMany(Club::class, 'club_members')
-                    ->withPivot('club_role', 'joined_at')
-                    ->withTimestamps();
+            ->withPivot('club_role', 'joined_at')
+            ->withTimestamps();
     }
 
     /**
@@ -68,6 +68,9 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
+            'is_banned' => 'boolean',
+            'trust_score' => 'integer',
         ];
     }
 

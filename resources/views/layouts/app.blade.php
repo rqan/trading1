@@ -47,7 +47,7 @@
         .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     </style>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-cdn-scripts />
 
     {{-- Slot untuk style tambahan per-halaman (misal: Leaflet CSS di halaman jurnal) --}}
     @stack('styles')
@@ -109,7 +109,7 @@
                 <a href="{{ route('values') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'values') || str_starts_with($cur,'casting') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
-                    Values
+                    Value
                 </a>
                 <a href="{{ route('listings') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
@@ -119,22 +119,22 @@
                 <a href="{{ route('clubs.index') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'clubs') || str_starts_with($cur,'community') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
-                    Clubs
+                    Club
                 </a>
                 <a href="{{ route('my.trades') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'my-trades') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
-                    My Trades
+                    Trade
                 </a>
                 <a href="{{ route('my.listings') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'my-listings') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
-                    My Listings
+                    Listing
                 </a>
                 <a href="{{ route('my.journals') }}"
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'journals') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
-                    📔 Jurnal
+                    Journal
                 </a>
             </div>
 
@@ -269,7 +269,7 @@
                 </div>
             </div>
             <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-                <span>&copy; {{ date('Y') }} DCastTrade. Dibuat dengan ❤️ untuk komunitas kolektor diecast Indonesia.</span>
+                <span>&copy; {{ date('Y') }} DCastTrade. Jangan pernah follow IG @regandewad.</span>
                 <div class="flex gap-3">
                     <a href="{{ route('aturan') }}" class="hover:text-orange-600">Aturan</a>
                     <a href="{{ route('privasi') }}" class="hover:text-orange-600">Privasi</a>

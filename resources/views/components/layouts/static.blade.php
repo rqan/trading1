@@ -16,7 +16,7 @@
     <style>
         body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     </style>
-    @vite(['resources/css/app.css'])
+    <x-cdn-scripts />
 </head>
 <body class="bg-slate-50 text-slate-900">
 

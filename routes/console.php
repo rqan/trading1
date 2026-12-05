@@ -8,5 +8,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 use Illuminate\Support\Facades\Schedule;
+
 Schedule::command('market:calculate-multipliers')->hourly();
 Schedule::command('app:backup-database')->daily();
+Schedule::command('values:snapshot')->dailyAt('00:10')->timezone('Asia/Jakarta');

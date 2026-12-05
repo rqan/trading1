@@ -20,7 +20,7 @@
     <style>
         body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     </style>
-    @vite(['resources/css/app.css'])
+    <x-cdn-scripts />
 
     {{-- SEO: JSON-LD Schema --}}
     <script type="application/ld+json">

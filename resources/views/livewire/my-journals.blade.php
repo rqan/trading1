@@ -2,11 +2,11 @@
 
     {{-- Header --}}
     <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-gray-800">📔 Jurnal Saya</h1>
+        <h1 class="text-2xl font-bold text-gray-800">Journal</h1>
         <a href="{{ route('journals.create') }}"
            wire:navigate
            class="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition">
-            ✏️ Tulis jurnal
+            New +
         </a>
     </div>
 
@@ -63,13 +63,12 @@
     @empty
         {{-- Empty state --}}
         <div class="text-center py-20 text-gray-400 space-y-3">
-            <div class="text-6xl">📔</div>
             <p class="text-lg font-medium text-gray-600">Belum ada jurnal</p>
             <p class="text-sm">Abadikan momen pertama kali Anda mendapatkan Hot Wheels!</p>
             <a href="{{ route('journals.create') }}"
                wire:navigate
                class="inline-block mt-2 px-5 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition">
-                ✏️ Tulis jurnal pertama
+                Tulis jurnal pertama
             </a>
         </div>
     @endforelse

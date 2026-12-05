@@ -39,24 +39,6 @@
                     >
                 </div>
                 
-                <div class="p-3 flex-1 flex flex-col">
-                    <h2 class="font-semibold text-slate-900 text-sm leading-tight line-clamp-2">Hotwheels Datsun 510 Wagon {{ $i }}</h2>
-                    <p class="text-xs text-slate-500 mt-1">Kondisi: Card Mulus</p>
-                    
-                    <div class="mt-auto pt-3 flex items-center justify-between">
-                        <span class="font-bold text-orange-600 text-sm">Est. Rp 150k</span>
-                        {{-- Tombol Aksi --}}
-                        @auth
-                            <a href="{{ route('trade.room', $i) }}" class="min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-900 text-white rounded-lg px-3 text-xs font-medium hover:bg-slate-800 transition-colors">
-                                Trade
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-900 text-white rounded-lg px-3 text-xs font-medium hover:bg-slate-800 transition-colors">
-                                Trade
-                            </a>
-                        @endauth
-                    </div>
-                </div>
             </article>
             @endfor
         </div>

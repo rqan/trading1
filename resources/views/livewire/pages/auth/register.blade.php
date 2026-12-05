@@ -26,11 +26,11 @@ new #[Layout('layouts.guest')] class extends Component
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
-            'invite_code' => ['nullable', 'string', function ($attribute, $value, $fail) {
+            'invite_code' => [config('wflf.beta.require_invite') ? 'required' : 'nullable', 'string', function ($attribute, $value, $fail) {
                 if (!empty($value)) {
                     $code = InviteCode::where('code', $value)->whereNull('used_at')->first();
                     if (!$code) {
-                        $fail('The invite code is invalid or has already been used.');
+                        $fail('Kode undangan tidak valid atau sudah digunakan.');
                     }
                 }
             }],
@@ -98,7 +98,7 @@ new #[Layout('layouts.guest')] class extends Component
 
         <!-- Invite Code (Optional) -->
         <div class="mt-4">
-            <x-input-label for="invite_code" :value="__('Closed Beta Invite Code (Optional)')" />
+            <x-input-label for="invite_code" :value="config('wflf.beta.require_invite') ? 'Kode Undangan Beta' : 'Kode Undangan (Opsional)'" />
             <x-text-input wire:model="invite_code" id="invite_code" class="block mt-1 w-full"
                             type="text"
                             name="invite_code" />

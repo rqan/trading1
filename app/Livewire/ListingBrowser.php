@@ -56,6 +56,10 @@ class ListingBrowser extends Component
                 });
             })
             ->where('status', 'active')
+            ->where('visibility', 'public')
+            ->where(function ($q) {
+                $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            })
             ->latest()
             ->paginate(12);
 

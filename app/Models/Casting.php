@@ -15,12 +15,27 @@ class Casting extends Model
     protected $fillable = [
         'name',
         'slug',
+        'alias',
         'series',
         'year',
         'rarity_tier',
         'base_value',
+        'demand',
+        'cached_trend_7d',
+        'cached_trend_90d',
+        'cached_volatility',
+        'cached_sparkline',
+        'value_updated_at',
         'image_url',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'alias' => 'array',
+            'value_updated_at' => 'datetime',
+        ];
+    }
 
     /**
      * Gunakan slug sebagai route key untuk URL SEO-friendly.
@@ -37,7 +52,7 @@ class Casting extends Model
     {
         static::saving(function (Casting $casting) {
             if (empty($casting->slug)) {
-                $casting->slug = Str::slug($casting->name . '-' . $casting->year);
+                $casting->slug = Str::slug($casting->name.'-'.$casting->year);
             }
         });
     }
@@ -64,6 +79,11 @@ class Casting extends Model
         return $this->hasMany(Journal::class);
     }
 
+    public function snapshots(): HasMany
+    {
+        return $this->hasMany(ValueSnapshot::class);
+    }
+
     // ── Computed helpers ────────────────────────────────────
 
     /**
@@ -72,6 +92,7 @@ class Casting extends Model
     public function getCurrentPriceAttribute(): float
     {
         $multiplier = $this->marketSignal?->current_multiplier ?? 1.0;
+
         return round((float) $this->base_value * (float) $multiplier);
     }
 
@@ -104,7 +125,7 @@ class Casting extends Model
             ->whereBetween('recorded_at', [now()->subDays(14), now()->subDays(7)])
             ->avg('multiplier');
 
-        if (!$recent || !$previous || abs($recent - $previous) < 0.02) {
+        if (! $recent || ! $previous || abs($recent - $previous) < 0.02) {
             return 'stable';
         }
 

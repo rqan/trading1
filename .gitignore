@@ -14,7 +14,6 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
@@ -27,3 +26,21 @@ Homestead.yaml
 Thumbs.db
 .env.before_lerd
 .neon
+
+# Debug / utility scripts (not for production)
+test.php
+test_db*.php
+test_output.log
+create_test_user.php
+clear_redis*.php
+fix_*.sh
+install_php*.sh
+generate_seed_data.py
+seed_csv.txt
+seed_php.txt
+
+# MCP / AI tool configs
+.mcp.json
+opencode.json
+boost.json
+.lerd.yaml

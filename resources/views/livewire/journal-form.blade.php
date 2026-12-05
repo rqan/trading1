@@ -5,7 +5,7 @@
 >
     {{-- Header --}}
     <h1 class="text-2xl font-bold text-gray-800">
-        {{ $journal ? '✏️ Edit Jurnal' : '✏️ Tulis Jurnal' }}
+        {{ $journal ? 'Edit Journal' : 'New Journal' }}
     </h1>
 
     @if ($errors->any())
@@ -18,9 +18,9 @@
 
     <form wire:submit.prevent="save" class="space-y-8">
 
-        {{-- ══ BAGIAN 1: MOMENNYA ══════════════════════════════════ --}}
+        {{-- ══ BAGIAN 1: Informasi ══════════════════════════════════ --}}
         <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-5">
-            <h2 class="text-base font-semibold text-gray-700 border-b pb-2">1. Momennya</h2>
+            <h2 class="text-base font-semibold text-gray-700 border-b pb-2">1. Information</h2>
 
             {{-- Judul --}}
             <div>
@@ -127,7 +127,7 @@
 
         {{-- ══ BAGIAN 2: LOKASI ════════════════════════════════════ --}}
         <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4">
-            <h2 class="text-base font-semibold text-gray-700 border-b pb-2">2. Lokasi <span class="text-red-500">*</span></h2>
+            <h2 class="text-base font-semibold text-gray-700 border-b pb-2">2. Location <span class="text-red-500">*</span></h2>
 
             {{-- Search box --}}
             <div x-data="{ query: '', results: [], loading: false, searched: false }">
@@ -331,7 +331,7 @@
                 <button type="submit"
                         wire:loading.attr="disabled"
                         class="flex-1 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition disabled:opacity-60">
-                    <span wire:loading.remove>💾 Simpan jurnal</span>
+                    <span wire:loading.remove>Create Journal</span>
                     <span wire:loading>Menyimpan…</span>
                 </button>
                 @if ($journal)
