@@ -8,6 +8,7 @@ if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
         '/tmp/storage/framework/sessions',
         '/tmp/storage/logs',
         '/tmp/storage/app/public',
+        '/tmp/storage/app/private',
         '/tmp/cache',
     ];
 
