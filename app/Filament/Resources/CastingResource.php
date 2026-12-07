@@ -26,31 +26,51 @@ class CastingResource extends Resource
                     ->required(),
                 Forms\Components\TagsInput::make('alias')
                     ->helperText('Nama alternatif pencarian'),
-                Forms\Components\TextInput::make('series'),
+                Forms\Components\Select::make('series')
+                    ->searchable()
+                    ->options(fn (): array => Casting::seriesOptions())
+                    ->getOptionLabelUsing(fn (?string $value): ?string => $value)
+                    ->createOptionForm([
+                        Forms\Components\TextInput::make('name')
+                            ->label('Nama Series')
+                            ->required()
+                            ->maxLength(255),
+                    ])
+                    ->createOptionUsing(fn (array $data): string => trim($data['name'])),
                 Forms\Components\TextInput::make('year')
                     ->required()
                     ->numeric(),
                 Forms\Components\Select::make('rarity_tier')
-                    ->options([
-                        'mainline' => 'Mainline',
-                        'th' => 'Treasure Hunt',
-                        'sth' => 'Super Treasure Hunt',
-                        'premium' => 'Premium',
-                        'rlc' => 'RLC',
+                    ->searchable()
+                    ->options(fn (): array => Casting::rarityTierOptions())
+                    ->getOptionLabelUsing(fn (?string $value): ?string => Casting::rarityTierLabel($value))
+                    ->createOptionForm([
+                        Forms\Components\TextInput::make('name')
+                            ->label('Nama Rarity Tier')
+                            ->required()
+                            ->maxLength(255),
                     ])
+                    ->createOptionUsing(fn (array $data): string => strtolower(trim($data['name'])))
                     ->required()
                     ->default('mainline'),
                 Forms\Components\TextInput::make('base_value')
                     ->required()
                     ->numeric()
                     ->default(0),
-                Forms\Components\TextInput::make('demand')
-                    ->numeric()
-                    ->minValue(0)
-                    ->maxValue(100)
+                Forms\Components\Select::make('demand')
+                    ->options(Casting::demandOptions())
+                    ->formatStateUsing(fn (?int $state): int => Casting::normalizeDemandToOption($state))
+                    ->required()
                     ->default(50),
-                Forms\Components\TextInput::make('image_url')
-                    ->url(),
+                Forms\Components\FileUpload::make('image_url')
+                    ->label('Gambar Casting')
+                    ->image()
+                    ->disk(Casting::imageDisk())
+                    ->directory('castings')
+                    ->visibility('public')
+                    ->maxSize(2048)
+                    ->imageEditor()
+                    ->nullable(),
             ]);
     }
 
@@ -58,7 +78,10 @@ class CastingResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image_url')->circular(),
+                Tables\Columns\ImageColumn::make('image_url')
+                    ->label('Gambar')
+                    ->disk(Casting::imageDisk())
+                    ->circular(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('series')
@@ -67,11 +90,21 @@ class CastingResource extends Resource
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('rarity_tier')
+                    ->formatStateUsing(fn (?string $state): ?string => Casting::rarityTierLabel($state))
                     ->searchable(),
                 Tables\Columns\TextColumn::make('base_value')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('demand')
+                    ->badge()
+                    ->formatStateUsing(fn (?int $state): string => Casting::demandToGrade($state))
+                    ->color(fn (?int $state): string => match (Casting::demandToGrade($state)) {
+                        'SS' => 'danger',
+                        'S' => 'warning',
+                        'A' => 'success',
+                        'B' => 'info',
+                        default => 'gray',
+                    })
                     ->sortable(),
                 Tables\Columns\TextColumn::make('cached_trend_7d')
                     ->label('Tren 7H')

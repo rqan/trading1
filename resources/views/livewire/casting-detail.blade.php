@@ -19,8 +19,8 @@
 
                 {{-- Gambar --}}
                 <div class="sm:w-52 h-40 sm:h-auto bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center shrink-0">
-                    @if($casting->image_url)
-                        <img src="{{ $casting->image_url }}" alt="{{ $casting->name }}"
+                    @if($casting->image_src)
+                        <img src="{{ $casting->image_src }}" alt="{{ $casting->name }}"
                              class="h-full w-full object-contain p-4">
                     @else
                         <span class="text-6xl opacity-20">🚗</span>
@@ -248,7 +248,7 @@
       "@type": "Product",
       "name": "{{ $casting->name }}",
       "image": [
-        "{{ $casting->image_url ? url($casting->image_url) : asset('logo.png') }}"
+        "{{ $casting->image_src ? url($casting->image_src) : asset('logo.png') }}"
        ],
       "description": "Informasi harga pasaran untuk diecast {{ $casting->name }} seri {{ $casting->series }} tahun {{ $casting->year }}",
       "brand": {

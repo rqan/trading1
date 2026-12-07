@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CastingResource\RelationManagers;
 
+use App\Models\Casting;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -20,7 +21,11 @@ class SnapshotsRelationManager extends RelationManager
             ->schema([
                 Forms\Components\DatePicker::make('recorded_on')->required()->unique(ignoreRecord: true),
                 Forms\Components\TextInput::make('value')->numeric()->required(),
-                Forms\Components\TextInput::make('demand')->numeric()->required(),
+                Forms\Components\Select::make('demand')
+                    ->options(Casting::demandOptions())
+                    ->formatStateUsing(fn (?int $state): int => Casting::normalizeDemandToOption($state))
+                    ->required()
+                    ->default(50),
             ]);
     }
 
@@ -31,7 +36,9 @@ class SnapshotsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\TextColumn::make('recorded_on')->date()->sortable(),
                 Tables\Columns\TextColumn::make('value')->numeric()->sortable(),
-                Tables\Columns\TextColumn::make('demand'),
+                Tables\Columns\TextColumn::make('demand')
+                    ->badge()
+                    ->formatStateUsing(fn (?int $state): string => Casting::demandToGrade($state)),
             ])
             ->defaultSort('recorded_on', 'desc')
             ->headerActions([Tables\Actions\CreateAction::make()])

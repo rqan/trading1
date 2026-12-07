@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Casting extends Model
@@ -130,5 +131,130 @@ class Casting extends Model
         }
 
         return $recent > $previous ? 'up' : 'down';
+    }
+
+    /**
+     * Disk penyimpanan untuk gambar casting.
+     */
+    public static function imageDisk(): string
+    {
+        return config('filesystems.default') === 's3' ? 's3' : 'public';
+    }
+
+    /**
+     * URL gambar yang siap dirender baik dari URL eksternal maupun file upload.
+     */
+    public function getImageSrcAttribute(): ?string
+    {
+        if (empty($this->image_url)) {
+            return null;
+        }
+
+        if (filter_var($this->image_url, FILTER_VALIDATE_URL) || str_starts_with($this->image_url, '/')) {
+            return $this->image_url;
+        }
+
+        return Storage::disk(self::imageDisk())->url($this->image_url);
+    }
+
+    // ── Form & Display Helpers ──────────────────────────────
+
+    public const DEFAULT_RARITY_TIERS = [
+        'mainline' => 'Mainline',
+        'th' => 'Treasure Hunt',
+        'sth' => 'Super Treasure Hunt',
+        'premium' => 'Premium',
+        'rlc' => 'RLC',
+    ];
+
+    public const DEMAND_OPTIONS = [
+        95 => 'SS',
+        85 => 'S',
+        70 => 'A',
+        50 => 'B',
+        30 => 'C',
+        15 => 'D',
+    ];
+
+    /**
+     * Daftar opsi series unik dari database untuk dropdown.
+     *
+     * @return array<string, string>
+     */
+    public static function seriesOptions(): array
+    {
+        return static::query()
+            ->whereNotNull('series')
+            ->where('series', '!=', '')
+            ->distinct()
+            ->orderBy('series')
+            ->pluck('series', 'series')
+            ->toArray();
+    }
+
+    /**
+     * Daftar opsi rarity tier (bawaan + kustom dari database).
+     *
+     * @return array<string, string>
+     */
+    public static function rarityTierOptions(): array
+    {
+        $existing = static::query()
+            ->whereNotNull('rarity_tier')
+            ->where('rarity_tier', '!=', '')
+            ->distinct()
+            ->orderBy('rarity_tier')
+            ->pluck('rarity_tier')
+            ->mapWithKeys(fn (string $tier): array => [$tier => self::rarityTierLabel($tier)])
+            ->toArray();
+
+        return array_merge(self::DEFAULT_RARITY_TIERS, $existing);
+    }
+
+    public static function rarityTierLabel(?string $tier): ?string
+    {
+        if ($tier === null || $tier === '') {
+            return null;
+        }
+
+        return self::DEFAULT_RARITY_TIERS[$tier] ?? Str::title(str_replace(['_', '-'], ' ', $tier));
+    }
+
+    /**
+     * Daftar opsi demand dalam skala alfabet (nilai numerik tetap disimpan di DB).
+     *
+     * @return array<int, string>
+     */
+    public static function demandOptions(): array
+    {
+        return self::DEMAND_OPTIONS;
+    }
+
+    public static function demandToGrade(?int $demand): string
+    {
+        $value = $demand ?? 50;
+
+        return match (true) {
+            $value >= 90 => 'SS',
+            $value >= 80 => 'S',
+            $value >= 65 => 'A',
+            $value >= 45 => 'B',
+            $value >= 25 => 'C',
+            default => 'D',
+        };
+    }
+
+    public static function normalizeDemandToOption(?int $demand): int
+    {
+        $value = $demand ?? 50;
+
+        return match (true) {
+            $value >= 90 => 95,
+            $value >= 80 => 85,
+            $value >= 65 => 70,
+            $value >= 45 => 50,
+            $value >= 25 => 30,
+            default => 15,
+        };
     }
 }

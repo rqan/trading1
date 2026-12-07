@@ -95,8 +95,8 @@
 
                         {{-- Gambar / Placeholder --}}
                         <div class="h-32 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center overflow-hidden">
-                            @if($casting->image_url)
-                                <img src="{{ $casting->image_url }}" alt="{{ $casting->name }}"
+                            @if($casting->image_src)
+                                <img src="{{ $casting->image_src }}" alt="{{ $casting->name }}"
                                      class="h-full w-full object-contain p-2">
                             @else
                                 <span class="text-4xl opacity-30">🚗</span>

@@ -12,7 +12,7 @@ class ValueResource extends JsonResource
             'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->name,
-            'image_url' => $this->image_url,
+            'image_url' => $this->image_src,
             'rarity' => $this->rarity_tier, // mapped from existing 'rarity_tier'
             'series' => $this->series,
             'value' => (float) $this->base_value,

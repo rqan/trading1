@@ -13,7 +13,7 @@
             <!-- Left: Info & Chart -->
             <div class="w-full md:w-2/3">
                 <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 mb-6 flex flex-col md:flex-row gap-6 items-center">
-                    <img src="{{ $casting->image_url }}" class="w-40 h-40 object-cover rounded-2xl bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                    <img src="{{ $casting->image_src }}" class="w-40 h-40 object-cover rounded-2xl bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
                     <div class="flex-1 text-center md:text-left">
                         <span class="text-[10px] px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 font-bold uppercase tracking-wider">{{ $casting->rarity_tier ?? 'Mainline' }}</span>
                         <h1 class="text-3xl font-black mt-2 mb-1 dark:text-white">{{ $casting->name }}</h1>
@@ -131,7 +131,7 @@
             id: Date.now(),
             casting_id: {{ $casting->id }},
             name: "{{ $casting->name }}",
-            image_url: "{{ $casting->image_url }}",
+            image_url: "{{ $casting->image_src }}",
             base_value: {{ $casting->base_value }},
             condition: "carded_mint",
             flags: [],
