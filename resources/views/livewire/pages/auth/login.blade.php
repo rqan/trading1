@@ -20,7 +20,9 @@ new #[Layout('layouts.guest')] class extends Component
 
         Session::regenerate();
 
-        $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
+        Session::flash('status', 'Login berhasil! Selamat datang kembali.');
+
+        $this->redirectIntended(default: route('dashboard', absolute: false));
     }
 }; ?>
 

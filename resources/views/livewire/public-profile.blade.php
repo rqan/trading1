@@ -19,7 +19,19 @@
                         {{ strtoupper(substr($profileUser->name, 0, 1)) }}
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-gray-900">{{ $profileUser->name }}</h2>
+                        @php
+                            $roleBadge = match (true) {
+                                $profileUser->isSuperadmin() => ['label' => 'Superadmin', 'classes' => 'bg-red-100 text-red-700'],
+                                $profileUser->isModerator() => ['label' => 'Moderator', 'classes' => 'bg-amber-100 text-amber-800'],
+                                default => ['label' => 'Member', 'classes' => 'bg-gray-100 text-gray-700'],
+                            };
+                        @endphp
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-xl font-bold text-gray-900">{{ $profileUser->name }}</h2>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $roleBadge['classes'] }}">
+                                {{ $roleBadge['label'] }}
+                            </span>
+                        </div>
                         <p class="text-sm text-gray-500">Bergabung {{ $profileUser->created_at->format('M Y') }}</p>
                         @if($profileUser->is_banned)
                             <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">

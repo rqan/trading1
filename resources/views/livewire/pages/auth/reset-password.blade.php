@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
@@ -51,6 +52,8 @@ new #[Layout('layouts.guest')] class extends Component
                 ])->save();
 
                 event(new PasswordReset($user));
+
+                Auth::login($user);
             }
         );
 
@@ -63,9 +66,11 @@ new #[Layout('layouts.guest')] class extends Component
             return;
         }
 
-        Session::flash('status', __($status));
+        Session::regenerate();
 
-        $this->redirectRoute('login', navigate: true);
+        Session::flash('status', 'Password berhasil direset! Anda telah masuk ke akun Anda.');
+
+        $this->redirect(route('dashboard', absolute: false));
     }
 }; ?>
 

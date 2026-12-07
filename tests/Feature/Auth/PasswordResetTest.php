@@ -75,8 +75,15 @@ class PasswordResetTest extends TestCase
             $component->call('resetPassword');
 
             $component
-                ->assertRedirect('/login')
+                ->assertRedirect(route('dashboard', absolute: false))
                 ->assertHasNoErrors();
+
+            $this->assertAuthenticatedAs($user);
+            $this->assertSame('Password berhasil direset! Anda telah masuk ke akun Anda.', session('status'));
+
+            $this->get('/dashboard')
+                ->assertOk()
+                ->assertSee('Password berhasil direset! Anda telah masuk ke akun Anda.');
 
             return true;
         });
