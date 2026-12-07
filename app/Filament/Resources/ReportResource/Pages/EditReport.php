@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\ReportResource\Pages;
 
+use App\Filament\Concerns\RedirectsToIndex;
 use App\Filament\Resources\ReportResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
 class EditReport extends EditRecord
 {
+    use RedirectsToIndex;
+
     protected static string $resource = ReportResource::class;
 
     protected function getHeaderActions(): array
