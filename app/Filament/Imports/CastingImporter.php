@@ -17,7 +17,13 @@ class CastingImporter extends Importer
             ImportColumn::make('name')->requiredMapping()->rules(['required', 'max:255']),
             ImportColumn::make('series')->rules(['max:255']),
             ImportColumn::make('year')->requiredMapping()->rules(['required', 'integer']),
-            ImportColumn::make('rarity_tier')->rules(['in:mainline,th,sth,premium,rlc']),
+            ImportColumn::make('rarity_tier')
+                ->castStateUsing(function (?string $state): string {
+                    $normalized = strtolower(trim((string) $state));
+
+                    return $normalized !== '' ? $normalized : 'mainline';
+                })
+                ->rules(['required', 'string', 'max:255']),
             ImportColumn::make('base_value')->requiredMapping()->rules(['required', 'numeric']),
         ];
     }
@@ -32,10 +38,10 @@ class CastingImporter extends Importer
 
     public static function getCompletedNotificationBody(Import $import): string
     {
-        $body = 'Your casting import has completed and ' . number_format($import->successful_rows) . ' ' . str('row')->plural($import->successful_rows) . ' imported.';
+        $body = 'Your casting import has completed and '.number_format($import->successful_rows).' '.str('row')->plural($import->successful_rows).' imported.';
 
         if ($failedRowsCount = $import->getFailedRowsCount()) {
-            $body .= ' ' . number_format($failedRowsCount) . ' ' . str('row')->plural($failedRowsCount) . ' failed to import.';
+            $body .= ' '.number_format($failedRowsCount).' '.str('row')->plural($failedRowsCount).' failed to import.';
         }
 
         return $body;
