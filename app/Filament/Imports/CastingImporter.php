@@ -7,7 +7,9 @@ use Filament\Actions\Imports\ImportColumn;
 use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use League\Csv\Reader;
+use Throwable;
 
 class CastingImporter extends Importer
 {
@@ -56,13 +58,21 @@ class CastingImporter extends Importer
      */
     public static function importFromCsvString(string $csvContent): array
     {
-        $reader = Reader::createFromString(trim($csvContent));
-        $reader->setHeaderOffset(0);
+        try {
+            $reader = Reader::createFromString(trim($csvContent));
+            $reader->setHeaderOffset(0);
 
-        $headers = array_map(
-            fn (string $header): string => strtolower(trim($header)),
-            $reader->getHeader(),
-        );
+            $headers = array_map(
+                fn (string $header): string => strtolower(trim($header)),
+                $reader->getHeader(),
+            );
+        } catch (Throwable $e) {
+            return [
+                'imported' => 0,
+                'failed' => 1,
+                'errors' => ['Format CSV tidak valid: '.$e->getMessage()],
+            ];
+        }
 
         foreach (['name', 'year', 'base_value'] as $requiredHeader) {
             if (! in_array($requiredHeader, $headers, true)) {
@@ -78,46 +88,64 @@ class CastingImporter extends Importer
         $failed = 0;
         $errors = [];
 
-        foreach ($reader->getRecords($headers) as $offset => $row) {
-            $rarityTier = strtolower(trim((string) ($row['rarity_tier'] ?? '')));
+        try {
+            foreach ($reader->getRecords($headers) as $offset => $row) {
+                $rarityTier = strtolower(trim((string) ($row['rarity_tier'] ?? '')));
 
-            $payload = [
-                'name' => trim((string) ($row['name'] ?? '')),
-                'series' => ($series = trim((string) ($row['series'] ?? ''))) !== '' ? $series : null,
-                'year' => trim((string) ($row['year'] ?? '')),
-                'rarity_tier' => $rarityTier !== '' ? $rarityTier : 'mainline',
-                'base_value' => trim((string) ($row['base_value'] ?? '')),
-            ];
+                $payload = [
+                    'name' => trim((string) ($row['name'] ?? '')),
+                    'series' => ($series = trim((string) ($row['series'] ?? ''))) !== '' ? $series : null,
+                    'year' => trim((string) ($row['year'] ?? '')),
+                    'rarity_tier' => $rarityTier !== '' ? $rarityTier : 'mainline',
+                    'base_value' => trim((string) ($row['base_value'] ?? '')),
+                ];
 
-            $validator = Validator::make($payload, [
-                'name' => ['required', 'string', 'max:255'],
-                'series' => ['nullable', 'string', 'max:255'],
-                'year' => ['required', 'integer'],
-                'rarity_tier' => ['required', 'string', 'max:255'],
-                'base_value' => ['required', 'numeric'],
-            ]);
+                $validator = Validator::make($payload, [
+                    'name' => ['required', 'string', 'max:255'],
+                    'series' => ['nullable', 'string', 'max:255'],
+                    'year' => ['required', 'integer'],
+                    'rarity_tier' => ['required', 'string', 'max:255'],
+                    'base_value' => ['required', 'numeric'],
+                ]);
 
-            if ($validator->fails()) {
-                $failed++;
-                $lineNumber = $offset + 1;
-                $errors[] = "Baris {$lineNumber}: ".implode(' ', $validator->errors()->all());
+                if ($validator->fails()) {
+                    $failed++;
+                    $lineNumber = $offset + 1;
+                    $errors[] = "Baris {$lineNumber}: ".implode(' ', $validator->errors()->all());
 
-                continue;
+                    continue;
+                }
+
+                $validated = $validator->validated();
+                $slug = Str::slug($validated['name'].'-'.$validated['year']);
+
+                try {
+                    $casting = Casting::query()
+                        ->where('slug', $slug)
+                        ->orWhere(function ($query) use ($validated): void {
+                            $query->where('name', $validated['name'])
+                                ->where('year', (int) $validated['year']);
+                        })
+                        ->first() ?? new Casting;
+
+                    $casting->name = $validated['name'];
+                    $casting->year = (int) $validated['year'];
+                    $casting->slug = $slug;
+                    $casting->series = $validated['series'];
+                    $casting->rarity_tier = $validated['rarity_tier'];
+                    $casting->base_value = $validated['base_value'];
+                    $casting->save();
+
+                    $imported++;
+                } catch (Throwable $e) {
+                    $failed++;
+                    $lineNumber = $offset + 1;
+                    $errors[] = "Baris {$lineNumber}: ".$e->getMessage();
+                }
             }
-
-            $validated = $validator->validated();
-
-            $casting = Casting::firstOrNew([
-                'name' => $validated['name'],
-                'year' => (int) $validated['year'],
-            ]);
-
-            $casting->series = $validated['series'];
-            $casting->rarity_tier = $validated['rarity_tier'];
-            $casting->base_value = $validated['base_value'];
-            $casting->save();
-
-            $imported++;
+        } catch (Throwable $e) {
+            $failed++;
+            $errors[] = 'Gagal membaca baris CSV: '.$e->getMessage();
         }
 
         return [
