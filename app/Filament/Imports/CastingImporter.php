@@ -6,6 +6,8 @@ use App\Models\Casting;
 use Filament\Actions\Imports\ImportColumn;
 use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
+use Illuminate\Support\Facades\Validator;
+use League\Csv\Reader;
 
 class CastingImporter extends Importer
 {
@@ -45,5 +47,83 @@ class CastingImporter extends Importer
         }
 
         return $body;
+    }
+
+    /**
+     * Import castings directly from a raw CSV string without temporary file storage.
+     *
+     * @return array{imported: int, failed: int, errors: array<int, string>}
+     */
+    public static function importFromCsvString(string $csvContent): array
+    {
+        $reader = Reader::createFromString(trim($csvContent));
+        $reader->setHeaderOffset(0);
+
+        $headers = array_map(
+            fn (string $header): string => strtolower(trim($header)),
+            $reader->getHeader(),
+        );
+
+        foreach (['name', 'year', 'base_value'] as $requiredHeader) {
+            if (! in_array($requiredHeader, $headers, true)) {
+                return [
+                    'imported' => 0,
+                    'failed' => 1,
+                    'errors' => ["Header CSV wajib memiliki kolom '{$requiredHeader}'."],
+                ];
+            }
+        }
+
+        $imported = 0;
+        $failed = 0;
+        $errors = [];
+
+        foreach ($reader->getRecords($headers) as $offset => $row) {
+            $rarityTier = strtolower(trim((string) ($row['rarity_tier'] ?? '')));
+
+            $payload = [
+                'name' => trim((string) ($row['name'] ?? '')),
+                'series' => ($series = trim((string) ($row['series'] ?? ''))) !== '' ? $series : null,
+                'year' => trim((string) ($row['year'] ?? '')),
+                'rarity_tier' => $rarityTier !== '' ? $rarityTier : 'mainline',
+                'base_value' => trim((string) ($row['base_value'] ?? '')),
+            ];
+
+            $validator = Validator::make($payload, [
+                'name' => ['required', 'string', 'max:255'],
+                'series' => ['nullable', 'string', 'max:255'],
+                'year' => ['required', 'integer'],
+                'rarity_tier' => ['required', 'string', 'max:255'],
+                'base_value' => ['required', 'numeric'],
+            ]);
+
+            if ($validator->fails()) {
+                $failed++;
+                $lineNumber = $offset + 1;
+                $errors[] = "Baris {$lineNumber}: ".implode(' ', $validator->errors()->all());
+
+                continue;
+            }
+
+            $validated = $validator->validated();
+
+            $casting = Casting::firstOrNew([
+                'name' => $validated['name'],
+                'year' => (int) $validated['year'],
+            ]);
+
+            $casting->series = $validated['series'];
+            $casting->rarity_tier = $validated['rarity_tier'];
+            $casting->base_value = $validated['base_value'];
+            $casting->save();
+
+            $imported++;
+        }
+
+        return [
+            'imported' => $imported,
+            'failed' => $failed,
+            'errors' => $errors,
+        ];
     }
 }
