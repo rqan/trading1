@@ -106,32 +106,32 @@
             @auth
             <div class="hidden sm:flex items-center gap-1 flex-1 justify-center">
                 @php $cur = request()->path(); @endphp
-                <a href="{{ route('values') }}"
+                <a href="{{ route('values') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'values') || str_starts_with($cur,'casting') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Value
                 </a>
-                <a href="{{ route('listings') }}"
+                <a href="{{ route('listings') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'listings') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Market
                 </a>
-                <a href="{{ route('clubs.index') }}"
+                <a href="{{ route('clubs.index') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'clubs') || str_starts_with($cur,'community') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Club
                 </a>
-                <a href="{{ route('my.trades') }}"
+                <a href="{{ route('my.trades') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'my-trades') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Trade
                 </a>
-                <a href="{{ route('my.listings') }}"
+                <a href="{{ route('my.listings') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'my-listings') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Listing
                 </a>
-                <a href="{{ route('my.journals') }}"
+                <a href="{{ route('my.journals') }}" wire:navigate
                    class="min-h-[44px] px-3 py-2 text-sm font-medium transition-colors
                           {{ str_starts_with($cur,'journals') ? 'text-orange-600 border-b-2 border-orange-600' : 'text-slate-600 hover:text-orange-600' }}">
                     Journal
@@ -140,7 +140,9 @@
 
             {{-- Notification Bell (desktop) --}}
             <div class="hidden sm:flex items-center">
-                @livewire('notification-bell')
+                @persist('notification-bell')
+                    @livewire('notification-bell')
+                @endpersist
             </div>
 
             {{-- User Dropdown (desktop) --}}
@@ -157,32 +159,32 @@
                 </button>
                 <div x-show="open" x-transition
                      class="absolute right-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-lg py-1 text-sm z-50">
-                    <a href="{{ route('user.profile', auth()->id()) }}"
+                    <a href="{{ route('user.profile', auth()->id()) }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         Profil Saya
                     </a>
-                    <a href="{{ route('dashboard') }}"
+                    <a href="{{ route('dashboard') }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         Koleksi
                     </a>
-                    <a href="{{ route('my.listings') }}"
+                    <a href="{{ route('my.listings') }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         My Listings
                     </a>
-                    <a href="{{ route('my.trades') }}"
+                    <a href="{{ route('my.trades') }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         My Trades
                     </a>
-                    <a href="{{ route('my.journals') }}"
+                    <a href="{{ route('my.journals') }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         📔 Jurnal Saya
                     </a>
-                    <a href="{{ route('dashboard') }}?tab=wishlist"
+                    <a href="{{ route('dashboard') }}?tab=wishlist" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         ❤️ My Wishlist
                     </a>
                     <hr class="my-1 border-slate-100">
-                    <a href="{{ route('profile') }}"
+                    <a href="{{ route('profile') }}" wire:navigate
                        class="block px-4 py-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600">
                         Pengaturan
                     </a>
@@ -206,16 +208,16 @@
                 </button>
                 <div x-show="mobileOpen" x-transition
                      class="absolute top-14 left-0 right-0 bg-white border-b border-slate-200 shadow-md py-2 z-50">
-                    <a href="{{ route('values') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Values</a>
-                    <a href="{{ route('listings') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Market</a>
-                    <a href="{{ route('clubs.index') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Clubs</a>
-                    <a href="{{ route('my.trades') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">My Trades</a>
-                    <a href="{{ route('my.listings') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">My Listings</a>
-                    <a href="{{ route('my.journals') }}" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">📔 Jurnal</a>
-                    <a href="{{ route('dashboard') }}?tab=wishlist" class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">❤️ Wishlist</a>
+                    <a href="{{ route('values') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Values</a>
+                    <a href="{{ route('listings') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Market</a>
+                    <a href="{{ route('clubs.index') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">Clubs</a>
+                    <a href="{{ route('my.trades') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">My Trades</a>
+                    <a href="{{ route('my.listings') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">My Listings</a>
+                    <a href="{{ route('my.journals') }}" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">📔 Jurnal</a>
+                    <a href="{{ route('dashboard') }}?tab=wishlist" wire:navigate class="block px-5 py-3 text-sm font-medium text-slate-700 hover:bg-orange-50">❤️ Wishlist</a>
                     <hr class="my-1 border-slate-100">
-                    <a href="{{ route('user.profile', auth()->id()) }}" class="block px-5 py-3 text-sm text-slate-700 hover:bg-orange-50">Profil Saya</a>
-                    <a href="{{ route('profile') }}" class="block px-5 py-3 text-sm text-slate-700 hover:bg-orange-50">Pengaturan</a>
+                    <a href="{{ route('user.profile', auth()->id()) }}" wire:navigate class="block px-5 py-3 text-sm text-slate-700 hover:bg-orange-50">Profil Saya</a>
+                    <a href="{{ route('profile') }}" wire:navigate class="block px-5 py-3 text-sm text-slate-700 hover:bg-orange-50">Pengaturan</a>
                     <form method="POST" action="{{ route('logout') }}" class="px-5 py-2">
                         @csrf
                         <button type="submit" class="text-sm text-red-600">Keluar</button>

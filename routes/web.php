@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DataTableController;
 use App\Http\Controllers\Api\CalculatorController as ApiCalculatorController;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\SitemapController;
@@ -129,3 +130,9 @@ if (class_exists(ApiCalculatorController::class)) {
         Route::get('/castings/search', [ApiCalculatorController::class, 'searchCastings']);
     });
 }
+
+Route::middleware(['auth'])->prefix('admin/datatables')->name('admin.datatables.')->group(function () {
+    Route::get('/{resource}', [DataTableController::class, 'data'])->name('data');
+    Route::post('/{resource}/bulk-delete', [DataTableController::class, 'bulkDelete'])->name('bulk-delete');
+    Route::post('/{resource}/{id}/action/{action}', [DataTableController::class, 'action'])->name('action');
+});

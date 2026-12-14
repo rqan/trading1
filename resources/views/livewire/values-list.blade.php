@@ -75,7 +75,7 @@
                     @php
                         $multiplier = $casting->marketSignal?->current_multiplier ?? 1.0;
                         $currentPrice = round($casting->base_value * $multiplier);
-                        $trend = $casting->trend;
+                        $trend = $trends[$casting->id] ?? 'stable';
 
                         $trendIcon  = match($trend) { 'up' => '▲', 'down' => '▼', default => '▬' };
                         $trendColor = match($trend) { 'up' => 'text-green-600', 'down' => 'text-red-500', default => 'text-slate-400' };
@@ -91,12 +91,13 @@
                     @endphp
                     <a
                         href="{{ $casting->slug ? route('casting.detail', $casting) : '#' }}"
+                        @if($casting->slug) wire:navigate @endif
                         class="group bg-white rounded-xl border border-slate-200 hover:border-orange-300 hover:shadow-md transition-all duration-150 overflow-hidden flex flex-col">
 
                         {{-- Gambar / Placeholder --}}
                         <div class="h-32 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center overflow-hidden">
                             @if($casting->image_src)
-                                <img src="{{ $casting->image_src }}" alt="{{ $casting->name }}"
+                                <img src="{{ $casting->image_src }}" alt="{{ $casting->name }}" loading="lazy"
                                      class="h-full w-full object-contain p-2">
                             @else
                                 <span class="text-4xl opacity-30">🚗</span>

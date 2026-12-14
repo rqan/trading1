@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CastingResource\Pages;
 
+use App\Filament\Concerns\UsesDataTables;
 use App\Filament\Imports\CastingImporter;
 use App\Filament\Resources\CastingResource;
 use Filament\Actions;
@@ -11,7 +12,11 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListCastings extends ListRecords
 {
+    use UsesDataTables;
+
     protected static string $resource = CastingResource::class;
+
+    protected static string $dataTableResource = 'castings';
 
     protected function getHeaderActions(): array
     {

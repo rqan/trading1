@@ -8,7 +8,7 @@
 
         {{-- Breadcrumb --}}
         <nav class="text-sm text-slate-400">
-            <a href="{{ route('values') }}" class="hover:text-orange-600">Values</a>
+            <a href="{{ route('values') }}" wire:navigate class="hover:text-orange-600">Values</a>
             <span class="mx-2">›</span>
             <span class="text-slate-600 font-medium">{{ $casting->name }}</span>
         </nav>
@@ -119,11 +119,12 @@
                 <div
                     x-data="{
                         init() {
-                            const ctx = this.$refs.chartCanvas.getContext('2d');
-                            const labels = {{ Js::from($chartData['labels']) }};
-                            const data   = {{ Js::from($chartData['data']) }};
+                            const renderChart = () => {
+                                const ctx = this.$refs.chartCanvas.getContext('2d');
+                                const labels = {{ Js::from($chartData['labels']) }};
+                                const data   = {{ Js::from($chartData['data']) }};
 
-                            new Chart(ctx, {
+                                new Chart(ctx, {
                                 type: 'line',
                                 data: {
                                     labels,
@@ -161,8 +162,17 @@
                                             grid: { display: false }
                                         }
                                     }
-                                }
-                            });
+                                    }
+                                });
+                            };
+                            if (typeof Chart !== 'undefined') {
+                                renderChart();
+                            } else {
+                                const script = document.createElement('script');
+                                script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js';
+                                script.onload = renderChart;
+                                document.head.appendChild(script);
+                            }
                         }
                     }">
                     <div class="h-64">
@@ -244,7 +254,7 @@
     {{-- SEO: Product Schema --}}
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org/",
+      "@@context": "https://schema.org/",
       "@type": "Product",
       "name": "{{ $casting->name }}",
       "image": [
